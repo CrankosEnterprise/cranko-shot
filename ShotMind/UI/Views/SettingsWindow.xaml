@@ -141,7 +141,10 @@
                         <Border Background="{StaticResource BgGlassCardBrush}" BorderBrush="{StaticResource GlassHighlightBorderBrush}" BorderThickness="1" CornerRadius="12" Padding="18" Margin="0,0,0,12">
                             <StackPanel>
                                 <TextBlock Text="Sistema e Inicialização" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold" FontSize="14" Margin="0,0,0,10"/>
-                                <CheckBox x:Name="ChkRunOnStartup" Content="Iniciar o CrankoShot automaticamente com o Windows" />
+                                <CheckBox x:Name="ChkRunOnStartup"
+                                          Content="Iniciar o CrankoShot automaticamente com o Windows"
+                                          IsChecked="True"
+                                          Click="ChkRunOnStartup_Click" />
                                 <CheckBox x:Name="ChkMinimizeToTray" Content="Continuar executando em segundo plano na bandeja do sistema" />
                                 <CheckBox x:Name="ChkPlaySound" Content="Reproduzir som suave ao capturar a tela" />
                                 <CheckBox x:Name="ChkNotifications" Content="Exibir notificações na bandeja do sistema" />

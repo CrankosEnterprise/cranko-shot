@@ -2004,4 +2004,16 @@ public class ShotMindTests
             if (File.Exists(testShortcut2)) File.Delete(testShortcut2);
         }
     }
+
+    [TestMethod]
+    public void StartupSettings_PreservesUserPreference_WhenExplicitlyConfigured()
+    {
+        // Testa preservação de preferência desativada (usuário escolheu desmarcar)
+        var settingsDisabled = new AppSettings { RunOnStartup = false };
+        Assert.IsFalse(settingsDisabled.RunOnStartup, "Preferência desmarcada pelo usuário deve ser mantida como false.");
+
+        // Testa preservação de preferência ativada
+        var settingsEnabled = new AppSettings { RunOnStartup = true };
+        Assert.IsTrue(settingsEnabled.RunOnStartup, "Preferência marcada pelo usuário deve ser mantida como true.");
+    }
 }

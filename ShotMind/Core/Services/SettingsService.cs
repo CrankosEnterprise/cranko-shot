@@ -21,6 +21,8 @@ public class SettingsService
 
     public event Action<AppSettings>? SettingsSaved;
 
+    public bool IsFirstRun { get; private set; } = false;
+
     public AppSettings Current { get; private set; } = new();
 
     static SettingsService()
@@ -196,12 +198,13 @@ public class SettingsService
                 }
             }
 
-            // 3. Fallback: cria novas configurações padrão válidas
+            // 3. Fallback: cria novas configurações padrão válidas para instalação nova
+            IsFirstRun = true;
             var defaultSettings = new AppSettings();
             ValidateSettings(defaultSettings);
             Current = defaultSettings;
             Save(defaultSettings);
-            Logger.Warn("Nenhum arquivo de configurações válido encontrado. Inicializando preferências padrão.");
+            Logger.Warn("Nenhum arquivo de configurações válido encontrado. Inicializando preferências padrão para nova instalação.");
             return Current;
         }
     }

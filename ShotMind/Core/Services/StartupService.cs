@@ -83,6 +83,15 @@ public static class StartupService
             if (enable)
             {
                 string? exePath = Environment.ProcessPath ?? Process.GetCurrentProcess().MainModule?.FileName;
+                if (string.IsNullOrEmpty(exePath) || !File.Exists(exePath) || exePath.EndsWith(".dll", StringComparison.OrdinalIgnoreCase))
+                {
+                    string candidate = Path.Combine(AppContext.BaseDirectory, "ShotMind.exe");
+                    if (File.Exists(candidate))
+                    {
+                        exePath = candidate;
+                    }
+                }
+
                 if (!string.IsNullOrEmpty(exePath) && File.Exists(exePath))
                 {
                     key.SetValue(AppName, $"\"{exePath}\" --background");

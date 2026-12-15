@@ -144,7 +144,22 @@ public partial class SettingsWindow : Window
         var s = SettingsService.Instance.Current;
 
         // Geral
-        ChkRunOnStartup.IsChecked = StartupService.IsRunOnStartupEnabled();
+        // Em novas instalações, s.RunOnStartup é true por padrão e a checkbox vem visualmente ativada.
+        // Para instalações existentes, preserva a preferência já escolhida pelo usuário.
+        // Mantém a checkbox da interface e o registro no Windows 100% sincronizados.
+        bool runOnStartup = s.RunOnStartup;
+        bool isCurrentlyRegistered = StartupService.IsRunOnStartupEnabled();
+
+        if (runOnStartup && !isCurrentlyRegistered)
+        {
+            StartupService.SetRunOnStartup(true);
+        }
+        else if (!runOnStartup && isCurrentlyRegistered)
+        {
+            StartupService.SetRunOnStartup(false);
+        }
+
+        ChkRunOnStartup.IsChecked = runOnStartup;
         ChkMinimizeToTray.IsChecked = s.MinimizeToTray;
         ChkPlaySound.IsChecked = s.PlaySoundOnCapture;
         ChkNotifications.IsChecked = s.ShowNotifications;
@@ -320,6 +335,15 @@ public partial class SettingsWindow : Window
         {
             TxtSoundVolumeVal.Text = $"{(int)SliderSoundVolume.Value}%";
         }
+    }
+
+    private void ChkRunOnStartup_Click(object sender, RoutedEventArgs e)
+    {
+        bool isChecked = ChkRunOnStartup.IsChecked == true;
+        var s = SettingsService.Instance.Current;
+        s.RunOnStartup = isChecked;
+        StartupService.SetRunOnStartup(isChecked);
+        SettingsService.Instance.Save();
     }
 
     private void ChkMuteSound_Changed(object sender, RoutedEventArgs e)
