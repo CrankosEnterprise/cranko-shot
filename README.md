@@ -1,12 +1,12 @@
-# CrankoShot — Captura de Tela & Inteligência Visual
+# CrankoShot — Captura de Tela & Inteligência Visual para Windows
 
-[![.NET 8](https://img.shields.io/badge/.NET-8.0-blue.svg)](https://dotnet.microsoft.com/download/dotnet/8.0)
-[![Plataforma](https://img.shields.io/badge/Plataforma-Windows%2010%20%7C%2011-0078D6.svg)](https://www.microsoft.com/windows)
-[![Arquitetura](https://img.shields.io/badge/Arquitetura-x64-green.svg)]()
-[![WPF](https://img.shields.io/badge/UI-WPF%20Glassmorphism-purple.svg)]()
-[![Release](https://img.shields.io/github/v/release/CrankosEnterprise/cranko-shot?label=Vers%C3%A3o%20Oficial&color=8B5CF6)](https://github.com/CrankosEnterprise/cranko-shot/releases/latest)
+[![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4.svg?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/download/dotnet/8.0)
+[![Plataforma](https://img.shields.io/badge/Plataforma-Windows%2010%20%7C%2011%20(x64)-0078D6.svg?logo=windows&logoColor=white)](https://www.microsoft.com/windows)
+[![WPF](https://img.shields.io/badge/UI-WPF%20Glassmorphism-8B5CF6.svg)](https://learn.microsoft.com/dotnet/desktop/wpf/)
+[![Release](https://img.shields.io/github/v/release/CrankosEnterprise/cranko-shot?label=Vers%C3%A3o&color=22D3EE)](https://github.com/CrankosEnterprise/cranko-shot/releases/latest)
+[![CrankosEnterprise](https://img.shields.io/badge/CrankosEnterprise-CrankoShot-0F172A.svg)](https://github.com/CrankosEnterprise/cranko-shot)
 
-O **CrankoShot** é um aplicativo desktop moderno para Windows focado em captura ágil de tela, edição visual imediata e análise multimodal através de Inteligência Artificial. Com interface fluida em estilo Glassmorphism, o aplicativo reúne ferramentas completas de anotação vetorial, mira personalizável com inversão localizada de pixels em tempo real, OCR nativo 100% offline e integração independente com os provedores de IA **Google Gemini** e **OpenRouter**.
+O **CrankoShot** é um aplicativo desktop para Windows desenvolvido pela **CrankosEnterprise** focado em captura ágil de tela, edição visual imediata e análise multimodal através de Inteligência Artificial. Com interface em estilo *Glassmorphism*, o aplicativo reúne suporte completo a múltiplos monitores, mira personalizável com inversão localizada de pixels em tempo real, ferramentas vetoriais de anotação e censura, OCR nativo 100% offline e integração independente com **Google Gemini** e **OpenRouter**.
 
 ---
 
@@ -19,160 +19,152 @@ Baixe o instalador oficial do **CrankoShot** para Windows:
 > **Instalador Oficial:** [`CrankoShot-Setup.exe`](https://github.com/CrankosEnterprise/cranko-shot/releases/latest/download/CrankoShot-Setup.exe)  
 > Pacote completo autônomo (*self-contained* x64) com todas as dependências do .NET 8 embutidas, pronto para instalar e executar.
 >
-> **Compatibilidade do Sistema:**
-> - **Sistemas Operacionais:** Windows 10 (versão 2004 / Build 19041 ou superior) e Windows 11.
-> - **Arquitetura:** x64 (64 bits).
->
-> 📦 **Versões Disponíveis:**
-> - [Última Versão Estável (Latest)](https://github.com/CrankosEnterprise/cranko-shot/releases/latest)
-> - [Release Inicial v1.0.0](https://github.com/CrankosEnterprise/cranko-shot/releases/tag/v1.0.0)
-> - [Todas as Releases Publicadas](https://github.com/CrankosEnterprise/cranko-shot/releases)
+> 📦 **Versões Disponíveis:** [Última Versão Estável](https://github.com/CrankosEnterprise/cranko-shot/releases/latest) · [Release Inicial v1.0.0](https://github.com/CrankosEnterprise/cranko-shot/releases/tag/v1.0.0) · [Todas as Releases](https://github.com/CrankosEnterprise/cranko-shot/releases)
 
 ---
 
 ## 🎯 Principais Funcionalidades
 
 ### 1. Captura de Tela Instantânea e Múltiplos Monitores
-- **Atalho Global:** Acionamento rápido pela tecla `Print Screen` (ou atalho customizado via Win32 `RegisterHotKey`).
-- **Seleção Retangular Suave:** Escurecimento da tela com seleção precisa de áreas, redimensionamento por alças e movimentação do quadro.
-- **Suporte PerMonitorV2:** Totalmente adaptado para múltiplos monitores com resoluções e escalas de DPI diferentes.
-- **Exibição de Dimensões:** Informação em tempo real sobre a largura e altura em pixels da região selecionada.
+- **Atalho Global:** Acionamento rápido pela tecla `Print Screen` (com opção de substituir a Ferramenta de Captura do Windows) ou atalho customizado via Win32 `RegisterHotKey`.
+- **Seleção Retangular e Ajuste Fino:** Escurecimento da tela com seleção precisa, redimensionamento por alças, movimentação do quadro e ajuste fino de **1 pixel** com as setas do teclado.
+- **Suporte PerMonitorV2:** Compatível com múltiplos monitores de resoluções, escalas de DPI e orientações diferentes (incluindo coordenadas negativas).
+- **Nomenclatura e Numeração Automática:** Padrões personalizáveis de nome de arquivo com contador sequencial automático que identifica o próximo número disponível na pasta de destino sem sobrescrever arquivos existentes.
+- **Som de Captura Personalizável:** Som do sistema, sons embutidos ou importação de arquivos `.wav` / `.mp3` com controle próprio de volume.
 
 ### 2. Personalização Avançada da Mira
-- **5 Formatos de Mira:**
-  - *Mira Aberta:* Linhas direcionais separadas, sem ponto central.
-  - *Mira Fechada:* Cruz contínua no ponto central.
-  - *Mira com Ponto Central:* Ponto focal isolado para mira fina.
-  - *Mira com Linhas e Ponto:* Linhas direcionais com espaçamento e ponto central.
-  - *Mira Simples:* Formato clássico equilibrado.
-- **Inversão Localizada de Cores em Tempo Real:** Mecanismo gráfico de alto contraste que inverte somente os pixels da tela diretamente cobertos pelos traços da mira (traços escuros sobre superfícies claras e claros sobre superfícies escuras), sem alterar o restante da imagem.
-- **Ajustes Geométricos e Cores:** Controle fino de espessura, comprimento das linhas, abertura central (vão), tamanho do ponto central e contorno de contraste.
-- **Prévia Dinâmica:** Visualizador nas configurações simulando o comportamento da mira sobre superfícies claras e escuras.
+- **5 Formatos com Geometria Própria:** *Mira Simples*, *Mira Aberta*, *Mira Fechada*, *Ponto Central* e *Linhas + Ponto*.
+- **Escalas Rápidas e Personalizado:** Presets completos (*Pequena*, *Normal*, *Grande*) que ajustam simultaneamente espessura, comprimento, abertura central e tamanho do ponto, mudando automaticamente para *Personalizado* ao editar qualquer parâmetro manualmente.
+- **Inversão Localizada de Cores em Tempo Real:** Inverte somente os pixels diretamente cobertos pelos traços da mira para manter alto contraste sobre fundos claros e escuros.
+- **Prévia Dinâmica:** Visualizador nas configurações espelhando exatamente a geometria renderizada durante a captura.
 
 ### 3. Barra Flutuante e Ferramentas de Anotação
-- **Ferramentas Vetoriais:** Seta direcional, linha reta, retângulo (com preenchimento opcional), círculo/elipse, caneta/lápis livre, marca-texto com transparência e marcadores de etapas sequenciais numeradas.
-- **Censura e Proteção de Privacidade:** Ocultação de dados sensíveis por desfoque (*blur*) ou pixelização (*mosaico*), com intensidade ajustável e bordas estritamente confinadas à área selecionada.
-- **Texto e Cores:** Inserção de caixas de texto com tamanhos flexíveis e paleta de cores moderna com 8 temas de destaque (Roxo padrão, Vermelho, Rosa, Verde, Amarelo, Cinza, Laranja e Azul).
-- **Desfazer / Refazer:** Pilha completa com suporte a `Ctrl+Z` e `Ctrl+Y`.
-- **Ações Imediatas:** Copiar para a área de transferência (`Ctrl+C`), salvar em arquivo (`Ctrl+S`), fixar na tela (`Ctrl+Shift+P`), abrir no editor completo (`Ctrl+E`), executar OCR ou acionar análise com IA.
+- **Ferramentas Vetoriais:** Seta direcional, linha reta, retângulo (com preenchimento opcional), círculo/elipse, caneta livre, marca-texto com transparência e marcadores de etapas sequenciais numeradas.
+- **Censura e Proteção de Privacidade:** Ocultação de dados sensíveis por desfoque (*blur*) ou pixelização (*mosaico*) com intensidade ajustável.
+- **Texto, Temas e Histórico de Ações:** Caixas de texto, 8 temas de destaque, desfazer/refazer (`Ctrl+Z` / `Ctrl+Y`) e ações imediatas: copiar (`Ctrl+C`), salvar (`Ctrl+S`), fixar na tela (`Ctrl+Shift+P`), abrir no editor (`Ctrl+E`), OCR (`Ctrl+Shift+O`) ou IA (`Ctrl+I`).
 
 ### 4. Editor Completo de Imagens
 - Janela independente para edição detalhada de capturas anteriores ou imagens abertas do computador.
 - Controles de zoom, navegação panorâmica (*pan*), recorte, rotação e confirmação preventiva antes de descartar alterações não salvas.
 
 ### 5. OCR Local (100% Offline e Privado)
-- Reconhecimento óptico de caracteres através da API nativa `Windows.Media.Ocr`.
-- Totalmente executado localmente, sem envio de imagens para a internet e sem necessidade de chaves de API.
-- Suporte a pacotes de idiomas instalados no sistema operacional (incluindo Português do Brasil - `pt-BR`).
+- Reconhecimento óptico de caracteres através da API nativa `Windows.Media.Ocr`, sem envio de imagens para a internet e sem necessidade de chaves de API.
+- Suporte a pacotes de idiomas instalados no Windows (incluindo `pt-BR`).
 
-### 6. Inteligência Artificial Multimodal com Dois Provedores Independentes
-O CrankoShot permite alternar a qualquer momento entre provedores de IA sem perder chaves ou preferências individuais:
-- **Google Gemini:**
-  - Análise profunda do conteúdo visual de capturas.
-  - Extração inteligente de dados estruturados (código-fonte, logs, tabelas).
-  - Tradução direta de textos estrangeiros na imagem.
-  - Diagnóstico técnico de mensagens de erro na tela e sugestão de soluções.
-  - Chat interativo multi-turno para perguntas e respostas sobre a imagem capturada.
-  - **Pesquisa na Web com Gemini:** Respostas fundamentadas com links de fontes reais (*Google Search Grounding*).
-- **OpenRouter (API Oficial):**
-  - Catálogo verificado priorizando **modelos gratuitos (`:free`) com Visão e Texto** (como `google/gemma-4-31b-it:free`, `google/gemma-4-26b-a4b-it:free`, `nvidia/nemotron-3.5-super-vl:free`, `openrouter/free`, etc.).
-  - Compatibilidade com modelos somente texto (utilizando extração OCR local automática quando acionados sobre capturas).
-  - Bloqueio estrito de modelos de geração de imagem.
-  - Botão para atualizar o catálogo online diretamente da API.
-- **Proteção Total de Chaves:** Chaves criptografadas via **Windows DPAPI** (`ProtectedData`) no arquivo de configuração do usuário, com sanitização automática nos logs e telas de erro.
+### 6. Inteligência Artificial Multimodal (Google Gemini e OpenRouter)
+- **Google Gemini:** Análise visual, extração estruturada de texto/código/tabelas, tradução, diagnóstico de erros na tela, chat multi-turno e **Pesquisa na Web** (*Google Search Grounding*).
+- **OpenRouter:** Catálogo verificado priorizando modelos gratuitos (`:free`) com Visão e Texto, fallback automático para OCR local em modelos somente texto e atualização online do catálogo.
+- **Alternância Independente:** Chaves e preferências de cada provedor são mantidas separadamente.
 
 ### 7. Histórico Local em SQLite
-- Indexação automática de capturas no banco SQLite local (`%AppData%\ShotMind\history.db`).
-- Visualização em grade com miniaturas pré-renderizadas, busca rápida por texto de OCR ou nome de arquivo e reabertura direta no editor.
+- Indexação automática de capturas em `%AppData%\ShotMind\history.db` com miniaturas, busca rápida por texto de OCR ou nome de arquivo e reabertura direta no editor.
 
-### 8. Execução Silenciosa na Bandeja do Sistema (System Tray)
-- Funciona em segundo plano sem janela de console aberta.
-- Acesso rápido a todas as funções por menu de contexto ou duplo clique no ícone roxo da bandeja.
+### 8. Execução Discreta na Bandeja do Sistema (System Tray)
+- Controle de instância única (*Single Instance Mutex*), inicialização automática com o Windows via Registro (`HKCU\...\Run`, sem duplicatas) e menu rápido na bandeja do sistema.
 
 ---
 
 ## 🏗️ Arquitetura do Projeto
 
-A solução está estruturada em camadas bem definidas:
+O projeto é organizado em camadas separando regras de negócio, serviços nativos do Windows, interface gráfica WPF e testes automatizados.
 
-```
-App de Print/
+### Mapa rápido
+
+| Onde mexer | Pasta | Linguagem |
+|---|---|---|
+| Ciclo de vida, instância única e bandeja | `ShotMind/` (`App.xaml.cs`, `UI/TrayIconManager.cs`) | C# (.NET 8 / WPF) |
+| Modelos, enums e configurações | `ShotMind/Core/` (`Enums.cs`, `Models/`) | C# |
+| Serviços (captura, mira, IA, OCR, SQLite, som, registro) | `ShotMind/Core/Services/` | C# |
+| Janelas e temas Glassmorphism | `ShotMind/UI/` (`Views/`, `Theme/`) | XAML / C# |
+| Testes automatizados (78 testes) | `ShotMind.Tests/` | C# (MSTest) |
+| Empacotamento do instalador Windows | `installer.iss` | Inno Setup |
+
+**Pastas geradas (fora do git, podem ser apagadas):** `ShotMind/bin/`, `ShotMind/obj/`, `ShotMind.Tests/bin/`, `ShotMind.Tests/obj/`, `publish/` (`dotnet publish`) e `installer_output/` (compilação do Inno Setup).
+
+### Árvore completa
+
+```text
+cranko-shot/
 ├── ShotMind/                       # Projeto principal da aplicação WPF (.NET 8)
 │   ├── Core/                       # Regras de negócio, serviços e modelos
 │   │   ├── Enums.cs                # Tipos de ferramentas, mira, temas e provedores de IA
 │   │   ├── Models/
-│   │   │   ├── AppSettings.cs      # Configurações do usuário e estado
-│   │   │   ├── AnnotationItem.cs   # Elementos vetoriais de anotação
-│   │   │   ├── HistoryItem.cs      # Registro do banco de dados SQLite
+│   │   │   ├── AiChatMessage.cs    # Mensagens de conversação multi-turno com IA
 │   │   │   ├── AiResult.cs         # Modelo de resposta de IA e fontes web
-│   │   │   └── AiChatMessage.cs    # Mensagens de conversação multi-turno
+│   │   │   ├── AnnotationItem.cs   # Elementos vetoriais de anotação
+│   │   │   ├── AppSettings.cs      # Configurações do usuário e estado
+│   │   │   ├── CustomCaptureSound.cs # Metadados de sons de captura importados
+│   │   │   └── HistoryItem.cs      # Registro do banco de dados SQLite
 │   │   └── Services/
-│   │       ├── ScreenCaptureService.cs  # Captura multi-monitor com DPI Awareness
-│   │       ├── CrosshairService.cs      # Renderização de miras e inversão de pixels
-│   │       ├── ExportService.cs         # Renderização gráfica, PNG/JPG e Clipboard
-│   │       ├── GeminiService.cs         # Cliente da API REST do Google Gemini
-│   │       ├── OpenRouterService.cs     # Cliente da API REST oficial do OpenRouter
-│   │       ├── OcrService.cs            # Reconhecimento local Windows.Media.Ocr
+│   │       ├── CrosshairService.cs      # Geometria de miras, presets e inversão de pixels
+│   │       ├── ExportService.cs         # Renderização gráfica, numeração sequencial e Clipboard
+│   │       ├── GeminiService.cs         # Cliente REST do Google Gemini (header x-goog-api-key)
 │   │       ├── HistoryService.cs        # Persistência SQLite local
-│   │       ├── SettingsService.cs       # Criptografia DPAPI e persistência JSON
 │   │       ├── HotkeyService.cs         # Gerenciamento de atalhos globais Win32
+│   │       ├── Logger.cs                # Auditoria local com sanitização automática de segredos
+│   │       ├── OcrService.cs            # Reconhecimento óptico local (Windows.Media.Ocr)
+│   │       ├── OpenRouterService.cs     # Cliente REST oficial do OpenRouter
+│   │       ├── ScreenCaptureService.cs  # Captura multi-monitor com DPI Awareness
+│   │       ├── SettingsService.cs       # Criptografia DPAPI e persistência JSON com backup
+│   │       ├── ShortcutManager.cs       # Gerenciamento de atalhos contextuais
+│   │       ├── SoundService.cs          # Reprodução e importação de sons de captura
+│   │       ├── StartupService.cs        # Registro único de autoinicialização no Windows (HKCU Run)
 │   │       ├── ThemeService.cs          # Gerenciamento dinâmico de temas
-│   │       ├── StartupService.cs        # Registro de autoinicialização no Windows
-│   │       └── Logger.cs                # Auditoria local com sanitização de segredos
+│   │       └── WindowsSnippingService.cs # Integração para liberar a tecla Print Screen
 │   ├── UI/                         # Camada de apresentação gráfica (WPF / XAML)
 │   │   ├── Theme/
 │   │   │   └── Styles.xaml         # Estilos Glassmorphism, botões, cores e controles
 │   │   ├── Views/
-│   │   │   ├── CaptureOverlayWindow # Overlay de seleção rápida estilo Lightshot
-│   │   │   ├── FullEditorWindow     # Janela do editor completo de imagem
-│   │   │   ├── AiResultWindow       # Janela flutuante de chat e análise de IA
-│   │   │   ├── HistoryWindow        # Navegador de histórico de capturas
-│   │   │   ├── PinnedCaptureWindow  # Janela de captura fixada na tela
-│   │   │   └── SettingsWindow       # Configurações organizadas em abas
+│   │   │   ├── AiResultWindow.*    # Janela flutuante de chat e análise de IA
+│   │   │   ├── CaptureOverlayWindow.* # Overlay de seleção rápida e anotações
+│   │   │   ├── FullEditorWindow.*  # Janela do editor completo de imagem
+│   │   │   ├── HistoryWindow.*     # Navegador de histórico de capturas
+│   │   │   ├── PinnedCaptureWindow.* # Janela de captura fixada na tela
+│   │   │   └── SettingsWindow.*    # Configurações organizadas por categoria
 │   │   └── TrayIconManager.cs      # Integração com a bandeja do sistema
 │   ├── App.xaml / App.xaml.cs      # Ciclo de vida da aplicação (Single Instance Mutex)
 │   ├── app.manifest                # Manifesto de DPI Awareness PerMonitorV2
 │   ├── app.ico                     # Ícone oficial da aplicação
-│   └── ShotMind.csproj             # Arquivo do projeto (.NET 8, WPF, WinForms, WinRT)
-├── ShotMind.Tests/                 # Projeto de testes automatizados MSTest
-│   ├── UnitTest1.cs                # 78 testes unitários, de integração e renderização
+│   └── ShotMind.csproj             # Configuração do projeto (.NET 8, WPF, WinForms, WinRT)
+├── ShotMind.Tests/                 # Projeto de testes automatizados MSTest (78 testes)
+│   ├── UnitTest1.cs                # Testes de DPAPI, captura, mira, numeração, IA e startup
+│   ├── HotkeyAndThemeTests.cs      # Testes de atalhos e temas
 │   └── ShotMind.Tests.csproj       # Configuração do projeto de testes
-├── ShotMind.sln                    # Solução do Visual Studio
-├── installer.iss                   # Script oficial do Inno Setup para gerar o .exe
+├── ShotMind.sln                    # Solução .NET / Visual Studio
+├── installer.iss                   # Script Inno Setup para gerar CrankoShot-Setup.exe
 ├── app.ico                         # Ícone utilizado pelo instalador
-├── .gitignore                      # Regras completas de exclusão para Git/.NET
-├── .env.example                    # Exemplo de configuração de ambiente
-├── CONTRIBUTING.md                 # Guia de contribuição para colaboradores
+├── .gitignore                      # Regras de exclusão (.NET, bin/obj, publish, logs, db)
+├── .env.example                    # Modelo de referência de variáveis de ambiente
+├── CONTRIBUTING.md                 # Guia de contribuição
 ├── SECURITY.md                     # Política de segurança e reporte de vulnerabilidades
-├── LICENSE                         # Termo sobre o licenciamento do software
-└── README.md                       # Apresentação e documentação do projeto
+├── LICENSE                         # Termos de licenciamento do software
+└── README.md                       # Documentação do projeto
 ```
 
 ---
 
 ## 🛠️ Tecnologias Utilizadas
 
-- **Linguagem:** C# 12
-- **Framework:** .NET 8.0 (com Target Framework `net8.0-windows10.0.19041.0`)
-- **Interface Gráfica:** Windows Presentation Foundation (WPF) com estilo Glassmorphism
+- **Linguagem e Runtime:** C# 12 sobre [.NET 8.0](https://dotnet.microsoft.com/download/dotnet/8.0) (`net8.0-windows10.0.19041.0`)
+- **Interface Gráfica:** Windows Presentation Foundation (**WPF**) com tema escuro *Glassmorphism*
 - **APIs Nativas do Windows:**
-  - `Windows.Media.Ocr` para reconhecimento óptico de caracteres 100% local.
-  - `User32.dll` (`RegisterHotKey`, `GetDpiForMonitor`, `BitBlt`) para captura de baixo nível e atalhos globais.
-  - `System.Security.Cryptography.ProtectedData` (Windows DPAPI) para segurança de chaves.
-- **Banco de Dados:** `Microsoft.Data.Sqlite` 10.0 (SQLite embutido e isolado)
-- **Empacotamento:** Inno Setup 6 / 7 para criação do instalador executável autônomo.
+  - `Windows.Media.Ocr` para reconhecimento óptico de caracteres 100% local
+  - `user32.dll` (`RegisterHotKey`, `SendMessageTimeout`) e GDI+ para captura multi-monitor com `PerMonitorV2`
+  - `System.Security.Cryptography.ProtectedData` (**Windows DPAPI**) para proteção de chaves de API
+- **Banco de Dados Local:** `Microsoft.Data.Sqlite` `10.0.12` (SQLite embutido)
+- **Empacotamento e Distribuição:** [Inno Setup 6](https://jrsoftware.org/isinfo.php) (instalador autônomo *self-contained* x64)
 
 ---
 
 ## 💻 Requisitos do Sistema
 
-- **Sistema Operacional:** Windows 10 (versão 2004 / Build 19041 ou superior) ou Windows 11.
-- **Arquitetura:** x64 (64 bits).
-- **Ambiente de Desenvolvimento:** .NET SDK 8.0 instalado.
+- **Sistema Operacional:** Windows 10 (versão 2004 / Build 19041 ou superior) ou Windows 11 (arquitetura **x64**).
+- **Para Desenvolvimento e Compilação:** [.NET SDK 8.0](https://dotnet.microsoft.com/download/dotnet/8.0) instalado.
+- **Para Gerar o Instalador (opcional):** Inno Setup 6.
 
 ---
 
-## 🚀 Como Compilar e Executar
+## 🚀 Como Executar em Desenvolvimento
 
 ### 1. Clonar o Repositório
 ```powershell
@@ -189,7 +181,7 @@ dotnet build ShotMind.sln
 ```powershell
 dotnet test ShotMind.sln
 ```
-> O projeto inclui 78 testes automatizados cobrindo criptografia DPAPI, geração de nomes de arquivo, inversão de cores da mira, validação de catálogo do OpenRouter e renderização visual da interface.
+*(Suíte com 78 testes automatizados cobrindo criptografia DPAPI, captura, mira, numeração sequencial, inicialização automática, atalhos, temas e integrações de IA.)*
 
 ### 4. Iniciar o CrankoShot
 ```powershell
@@ -198,38 +190,24 @@ dotnet run --project ShotMind/ShotMind.csproj
 
 ---
 
-## 📦 Como Gerar o Instalador Oficial (.exe)
+## 📦 Como Gerar o Instalador (.exe)
 
 O instalador é gerado utilizando o script [`installer.iss`](installer.iss) com o **Inno Setup**:
 
-1. **Publicar a versão Release (Self-Contained x64):**
-   ```powershell
-   dotnet publish ShotMind/ShotMind.csproj -c Release -r win-x64 --self-contained true -o ./publish
-   ```
+### 1. Publicar a versão Release (Self-Contained x64)
+```powershell
+dotnet publish ShotMind/ShotMind.csproj -c Release -r win-x64 --self-contained true -o ./publish
+```
 
-2. **Compilar o Instalador Executável:**
-   ```powershell
-   & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer.iss
-   ```
+### 2. Compilar o Instalador Executável
+```powershell
+& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer.iss
+```
 
-O instalador final será gerado em:
-`installer_output\CrankoShot-Setup.exe`
-
-### Benefícios do Instalador:
-- Instalação limpa e padronizada em `C:\Program Files\CrankoShot`.
-- Configuração de atalho no Menu Iniciar e opção de inicialização automática com o Windows.
-- Criação automática dos diretórios de dados em `%AppData%\ShotMind`.
-- Desinstalador seguro que preserva a pasta de imagens do usuário.
-
-### 🚀 Publicação de Novas Versões no GitHub:
-Para publicar atualizações mantendo os links de download automático operacionais:
-1. **Nome Padronizado:** Mantenha sempre o nome do instalador gerado como `CrankoShot-Setup.exe` (conforme configurado na diretiva `OutputBaseFilename=CrankoShot-Setup` do arquivo `installer.iss`).
-2. **Anexo na Release:** Ao criar uma nova tag/release no GitHub (ex.: `v1.1.0`), anexe o arquivo `installer_output\CrankoShot-Setup.exe` na lista de assets.
-3. **Persistência do Link:** O link principal de download direto:
-   ```
-   https://github.com/CrankosEnterprise/cranko-shot/releases/latest/download/CrankoShot-Setup.exe
-   ```
-   apontará automaticamente para o instalador da nova release assim que ela for publicada, sem exigir nenhuma edição manual no README.
+### Artefato Gerado
+- **Instalador Windows (x64):** `installer_output/CrankoShot-Setup.exe`
+  - Instalação padronizada em `C:\Program Files\CrankoShot` com atalho no Menu Iniciar e inicialização automática via Registro (`HKCU\...\Run`).
+  - Remove atalhos duplicados legados da pasta Startup automaticamente e preserva a pasta de imagens na desinstalação.
 
 ---
 
@@ -237,28 +215,33 @@ Para publicar atualizações mantendo os links de download automático operacion
 
 O uso de IA é opcional. Para habilitar os recursos analíticos:
 
-1. Clique com o botão direito no ícone do CrankoShot na bandeja do sistema e selecione **Configurações**.
-2. Acesse a aba **IA & Provedores**.
-3. Escolha o seu provedor principal:
-   - **Google Gemini:** Insira sua chave obtida gratuitamente no [Google AI Studio](https://aistudio.google.com/) e selecione o modelo desejado (ex.: `gemini-2.5-flash`).
-   - **OpenRouter:** Insira sua chave gerada no [OpenRouter](https://openrouter.ai/keys) e selecione um dos modelos gratuitos com suporte a visão (ex.: `google/gemma-4-31b-it:free`).
-4. Clique no botão **Testar Conexão** para validar a chave e os limites da API.
-5. Clique em **Salvar Configurações**. A chave será criptografada localmente no seu computador através da DPAPI do Windows e nunca será exposta em logs ou arquivos de texto puro.
+1. Clique com o botão direito no ícone do CrankoShot na bandeja do sistema e abra **Configurações**.
+2. Acesse a aba **Inteligência Artificial**.
+3. Escolha o provedor principal (**Google Gemini** ou **OpenRouter**), informe sua chave de API e selecione o modelo desejado.
+4. Use **Testar Conexão** para validar e clique em **Salvar Configurações**.
 
 ---
 
-## 🤝 Contribuições
+## 🔒 Segurança e Privacidade
 
-Contribuições são bem-vindas! Consulte o arquivo [CONTRIBUTING.md](CONTRIBUTING.md) para detalhes sobre fluxo de branches, padrões de código e checklist de Pull Requests.
+O CrankoShot foi projetado com foco em privacidade local e proteção de credenciais:
 
----
+- **Proteção de Credenciais (DPAPI):** Chaves de API do Gemini e OpenRouter são criptografadas com `ProtectedData` (`DataProtectionScope.CurrentUser`) em `SettingsService.cs` e nunca são gravadas em texto puro.
+- **Sanitização de Logs e Erros:** `Logger.cs` aplica filtros regex que mascaram chaves (`AIza...`, `sk-or-...`), tokens `Bearer` e chaves carregadas com `[CHAVE_PROTEGIDA]`.
+- **Autenticação por Cabeçalho HTTP:** As requisições ao Google Gemini enviam a chave exclusivamente no header `x-goog-api-key`, sem expô-la na URL.
+- **Validação de Links Externos:** Links retornados por fontes de IA só são abertos no navegador após validação estrita do esquema (`http://` ou `https://`).
+- **Banco e Logs Locais:** `history.db`, `settings.json` e logs ficam em `%AppData%\ShotMind` e nunca são versionados no Git.
 
-## 🔒 Segurança
-
-Para reportar vulnerabilidades ou entender a arquitetura de proteção de dados e credenciais, consulte [SECURITY.md](SECURITY.md).
+Consulte [`SECURITY.md`](SECURITY.md) para detalhes sobre reporte responsável de vulnerabilidades e [`CONTRIBUTING.md`](CONTRIBUTING.md) para o guia de contribuição.
 
 ---
 
 ## 📄 Licença
 
-A definição dos termos de licenciamento deste repositório está descrita em [LICENSE](LICENSE).
+Copyright © 2026 **CrankosEnterprise**. **Todos os direitos reservados.**
+
+O código-fonte deste repositório é disponibilizado publicamente para visualização, estudo e uso pessoal. Qualquer redistribuição, uso comercial ou publicação de versões derivadas requer autorização prévia por escrito. Consulte o arquivo [`LICENSE`](LICENSE) para os termos completos.
+
+---
+
+Desenvolvido por **CrankosEnterprise**.
