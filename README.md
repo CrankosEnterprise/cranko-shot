@@ -135,7 +135,7 @@ App de Print/
 │   ├── app.ico                     # Ícone oficial da aplicação
 │   └── ShotMind.csproj             # Arquivo do projeto (.NET 8, WPF, WinForms, WinRT)
 ├── ShotMind.Tests/                 # Projeto de testes automatizados MSTest
-│   ├── UnitTest1.cs                # 51 testes unitários, de integração e renderização
+│   ├── UnitTest1.cs                # 78 testes unitários, de integração e renderização
 │   └── ShotMind.Tests.csproj       # Configuração do projeto de testes
 ├── ShotMind.sln                    # Solução do Visual Studio
 ├── installer.iss                   # Script oficial do Inno Setup para gerar o .exe
@@ -189,7 +189,7 @@ dotnet build ShotMind.sln
 ```powershell
 dotnet test ShotMind.sln
 ```
-> O projeto inclui 51 testes automatizados cobrindo criptografia DPAPI, geração de nomes de arquivo, inversão de cores da mira, validação de catálogo do OpenRouter e renderização visual da interface.
+> O projeto inclui 78 testes automatizados cobrindo criptografia DPAPI, geração de nomes de arquivo, inversão de cores da mira, validação de catálogo do OpenRouter e renderização visual da interface.
 
 ### 4. Iniciar o CrankoShot
 ```powershell
@@ -200,7 +200,7 @@ dotnet run --project ShotMind/ShotMind.csproj
 
 ## 📦 Como Gerar o Instalador Oficial (.exe)
 
-O instalador é gerado utilizando o script [`installer.iss`](file:///c:/Users/joao.garcia/Desktop/App%20de%20Print/installer.iss) com o **Inno Setup**:
+O instalador é gerado utilizando o script [`installer.iss`](installer.iss) com o **Inno Setup**:
 
 1. **Publicar a versão Release (Self-Contained x64):**
    ```powershell
@@ -249,16 +249,16 @@ O uso de IA é opcional. Para habilitar os recursos analíticos:
 
 ## 🤝 Contribuições
 
-Contribuições são bem-vindas! Consulte o arquivo [CONTRIBUTING.md](file:///c:/Users/joao.garcia/Desktop/App%20de%20Print/CONTRIBUTING.md) para detalhes sobre fluxo de branches, padrões de código e checklist de Pull Requests.
+Contribuições são bem-vindas! Consulte o arquivo [CONTRIBUTING.md](CONTRIBUTING.md) para detalhes sobre fluxo de branches, padrões de código e checklist de Pull Requests.
 
 ---
 
 ## 🔒 Segurança
 
-Para reportar vulnerabilidades ou entender a arquitetura de proteção de dados e credenciais, consulte [SECURITY.md](file:///c:/Users/joao.garcia/Desktop/App%20de%20Print/SECURITY.md).
+Para reportar vulnerabilidades ou entender a arquitetura de proteção de dados e credenciais, consulte [SECURITY.md](SECURITY.md).
 
 ---
 
 ## 📄 Licença
 
-A definição dos termos de licenciamento deste repositório está descrita em [LICENSE](file:///c:/Users/joao.garcia/Desktop/App%20de%20Print/LICENSE).
+A definição dos termos de licenciamento deste repositório está descrita em [LICENSE](LICENSE).

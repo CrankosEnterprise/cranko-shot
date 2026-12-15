@@ -508,6 +508,15 @@ public partial class AiResultWindow : Window
     {
         try
         {
+            if (e.Uri == null ||
+                !e.Uri.IsAbsoluteUri ||
+                (e.Uri.Scheme != Uri.UriSchemeHttp && e.Uri.Scheme != Uri.UriSchemeHttps))
+            {
+                Logger.Warn($"Esquema de link bloqueado por segurança: {e.Uri}");
+                e.Handled = true;
+                return;
+            }
+
             Process.Start(new ProcessStartInfo
             {
                 FileName = e.Uri.AbsoluteUri,

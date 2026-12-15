@@ -54,7 +54,7 @@ public class GeminiService
 
         try
         {
-            string url = $"https://generativelanguage.googleapis.com/v1beta/models?key={apiKey}";
+            string url = "https://generativelanguage.googleapis.com/v1beta/models";
             using var req = new HttpRequestMessage(HttpMethod.Get, url);
             req.Headers.TryAddWithoutValidation("x-goog-api-key", apiKey);
 
@@ -146,7 +146,7 @@ public class GeminiService
 
         try
         {
-            string url = $"https://generativelanguage.googleapis.com/v1beta/models/{cleanModel}:generateContent?key={apiKey}";
+            string url = $"https://generativelanguage.googleapis.com/v1beta/models/{cleanModel}:generateContent";
             
             var payload = new
             {
@@ -351,7 +351,7 @@ public class GeminiService
 
         string model = SettingsService.Instance.Current.GeminiModel;
         string cleanModel = NormalizeModelName(model);
-        string url = $"https://generativelanguage.googleapis.com/v1beta/models/{cleanModel}:generateContent?key={apiKey}";
+        string url = $"https://generativelanguage.googleapis.com/v1beta/models/{cleanModel}:generateContent";
 
         try
         {
@@ -458,7 +458,7 @@ public class GeminiService
             string base64Image = Convert.ToBase64String(jpgBytes);
 
             string cleanModel = NormalizeModelName(model);
-            string url = $"https://generativelanguage.googleapis.com/v1beta/models/{cleanModel}:generateContent?key={apiKey}";
+            string url = $"https://generativelanguage.googleapis.com/v1beta/models/{cleanModel}:generateContent";
 
             var parts = new List<object>
             {

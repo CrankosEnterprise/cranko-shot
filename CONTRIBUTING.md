@@ -37,11 +37,11 @@ dotnet build ShotMind.sln
 ```
 
 ### 3. Executar os Testes Automatizados
-O projeto conta com uma suíte de testes unitários e de integração (51 testes aprovados) cobrindo regras de negócio, criptografia DPAPI, geração de nomes de arquivo, inversão localizada de mira e integração de IA:
+O projeto conta com uma suíte de testes unitários e de integração (78 testes aprovados) cobrindo regras de negócio, criptografia DPAPI, geração de nomes de arquivo, inversão localizada de mira e integração de IA:
 ```powershell
 dotnet test ShotMind.sln
 ```
-> **Importante:** Todos os 51 testes devem passar com sucesso antes de abrir um Pull Request.
+> **Importante:** Todos os testes devem passar com sucesso antes de abrir um Pull Request.
 
 ### 4. Executar a Aplicação Localmente
 ```powershell
@@ -58,11 +58,11 @@ dotnet run --project ShotMind/ShotMind.csproj
 
 2. **Segurança e Chaves de API:**
    - Nunca insira chaves reais nos arquivos de código ou testes.
-   - Todo acesso a chaves deve passar pelo [`SettingsService`](file:///c:/Users/joao.garcia/Desktop/App%20de%20Print/ShotMind/Core/Services/SettingsService.cs) via Windows DPAPI.
+   - Todo acesso a chaves deve passar pelo [`SettingsService`](ShotMind/Core/Services/SettingsService.cs) via Windows DPAPI.
    - Qualquer log que possa conter tokens deve utilizar `Logger.Sanitize`.
 
 3. **Interface e Estilos:**
-   - Mantenha o tema escuro moderno com glassmorphism definido em [`ShotMind/UI/Theme/Styles.xaml`](file:///c:/Users/joao.garcia/Desktop/App%20de%20Print/ShotMind/UI/Theme/Styles.xaml).
+   - Mantenha o tema escuro moderno com glassmorphism definido em [`ShotMind/UI/Theme/Styles.xaml`](ShotMind/UI/Theme/Styles.xaml).
    - Respeite o DPI Awareness (`PerMonitorV2`) e garanta que componentes e formulários tenham altura padronizada (`36px` para campos) e quebra de linha (`TextWrapping="Wrap"`).
 
 ---
