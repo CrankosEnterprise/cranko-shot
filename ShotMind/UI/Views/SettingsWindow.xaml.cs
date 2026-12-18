@@ -48,6 +48,47 @@ public partial class SettingsWindow : Window
             _isLoadingCrosshairUI = false;
         }
         InitializeCrosshairPreviewBitmaps();
+        WindowBackdropService.ApplyTranslucentBackdrop(this);
+        ApplyWindowTransparencyFallback();
+        StateChanged += SettingsWindow_StateChanged;
+    }
+
+    private void ApplyWindowTransparencyFallback()
+    {
+        if (WindowRootBorder == null) return;
+        if (!WindowBackdropService.IsWindowsTransparencyEnabled())
+        {
+            WindowRootBorder.Background = new SolidColorBrush(Color.FromRgb(0x0E, 0x0E, 0x15));
+        }
+    }
+
+    private void SettingsWindow_StateChanged(object? sender, EventArgs e)
+    {
+        if (WindowRootBorder != null)
+        {
+            WindowRootBorder.Padding = WindowState == WindowState.Maximized
+                ? new Thickness(7)
+                : new Thickness(0);
+        }
+        if (TxtMaximizeIcon != null)
+        {
+            TxtMaximizeIcon.Text = WindowState == WindowState.Maximized ? "❐" : "□";
+        }
+    }
+
+    private void BtnMinimizeWindow_Click(object sender, RoutedEventArgs e)
+    {
+        WindowState = WindowState.Minimized;
+    }
+
+    private void BtnMaximizeWindow_Click(object sender, RoutedEventArgs e)
+    {
+        WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
+    }
+
+    private void BtnCloseWindow_Click(object sender, RoutedEventArgs e)
+    {
+        Close();
     }
 
     private void InitializeCrosshairPreviewBitmaps()

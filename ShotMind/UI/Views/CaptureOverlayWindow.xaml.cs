@@ -181,6 +181,7 @@ public partial class CaptureOverlayWindow : Window
         InitToolDefaults();
         UpdateColorButtonStates();
         ThemeService.Instance.ThemeChanged += OnThemeChanged;
+        ApplyTranslucentOverlayStyle();
         OverlayCanvas.MouseLeave += (s, e) => { VisualCursorIndicator.Visibility = Visibility.Collapsed; };
         DrawingToolbar.SizeChanged += (s, e) => PositionToolbar();
         ActionsToolbar.SizeChanged += (s, e) => PositionToolbar();
@@ -194,10 +195,41 @@ public partial class CaptureOverlayWindow : Window
             return;
         }
 
-        DrawingToolbar.SetResourceReference(Border.BorderBrushProperty, "AccentPrimaryBrush");
-        ActionsToolbar.SetResourceReference(Border.BorderBrushProperty, "AccentPrimaryBrush");
+        ApplyTranslucentOverlayStyle();
         UpdateToolButtonStates();
         UpdateColorButtonStates();
+    }
+
+    public void ApplyTranslucentOverlayStyle()
+    {
+        DrawingToolbar.SetResourceReference(Border.BackgroundProperty, "BgFloatingTranslucentBrush");
+        ActionsToolbar.SetResourceReference(Border.BackgroundProperty, "BgFloatingTranslucentBrush");
+        DimensionBadge.SetResourceReference(Border.BackgroundProperty, "BgFloatingTranslucentBrush");
+
+        DrawingToolbar.SetResourceReference(Border.BorderBrushProperty, "GlassHighlightBorderBrush");
+        ActionsToolbar.SetResourceReference(Border.BorderBrushProperty, "GlassHighlightBorderBrush");
+        DimensionBadge.SetResourceReference(Border.BorderBrushProperty, "GlassHighlightBorderBrush");
+
+        DrawingToolbar.CornerRadius = new CornerRadius(12);
+        ActionsToolbar.CornerRadius = new CornerRadius(12);
+        DimensionBadge.CornerRadius = new CornerRadius(8);
+
+        var popupGlassBg = new SolidColorBrush(Color.FromArgb(0xB8, 0x10, 0x10, 0x18));
+        popupGlassBg.Freeze();
+        ApplyPopupTheme(popupGlassBg, "GlassHighlightBorderBrush");
+    }
+
+    private void ApplyPopupTheme(Brush background, string borderResourceKey)
+    {
+        var popups = new[] { PopupPenMenu, PopupShapesMenu, PopupStepMarkerMenu, PopupBlurMenu, PopupColorMenu };
+        foreach (var popup in popups)
+        {
+            if (popup?.Child is Border border)
+            {
+                border.Background = background;
+                border.SetResourceReference(Border.BorderBrushProperty, borderResourceKey);
+            }
+        }
     }
 
     private void InitToolDefaults()

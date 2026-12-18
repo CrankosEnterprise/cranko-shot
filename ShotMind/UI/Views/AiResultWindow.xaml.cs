@@ -26,6 +26,7 @@ public partial class AiResultWindow : Window
     public AiResultWindow()
     {
         InitializeComponent();
+        WindowBackdropService.ApplyDarkTitleBar(this);
         ChatItemsControl.ItemsSource = Messages;
     }
 
