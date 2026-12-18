@@ -53,6 +53,7 @@ public partial class HistoryWindow : Window
     public HistoryWindow()
     {
         InitializeComponent();
+        WindowBackdropService.ApplyDarkTitleBar(this);
         CapturesListBox.ItemsSource = _items;
     }
 

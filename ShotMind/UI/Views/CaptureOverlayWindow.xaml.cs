@@ -181,6 +181,7 @@ public partial class CaptureOverlayWindow : Window
         InitToolDefaults();
         UpdateColorButtonStates();
         ThemeService.Instance.ThemeChanged += OnThemeChanged;
+        ApplyOverlayTheme(SettingsService.Instance.Current.CaptureOverlayTheme);
         OverlayCanvas.MouseLeave += (s, e) => { VisualCursorIndicator.Visibility = Visibility.Collapsed; };
         DrawingToolbar.SizeChanged += (s, e) => PositionToolbar();
         ActionsToolbar.SizeChanged += (s, e) => PositionToolbar();
@@ -194,10 +195,66 @@ public partial class CaptureOverlayWindow : Window
             return;
         }
 
-        DrawingToolbar.SetResourceReference(Border.BorderBrushProperty, "AccentPrimaryBrush");
-        ActionsToolbar.SetResourceReference(Border.BorderBrushProperty, "AccentPrimaryBrush");
+        ApplyOverlayTheme(SettingsService.Instance.Current.CaptureOverlayTheme);
         UpdateToolButtonStates();
         UpdateColorButtonStates();
+    }
+
+    public void ApplyOverlayTheme(string? overlayTheme)
+    {
+        bool isTranslucent = !string.Equals(overlayTheme, "Classic", StringComparison.OrdinalIgnoreCase);
+
+        if (isTranslucent)
+        {
+            // Estilo vidro fosco translúcido (inspirado no Joule) exclusivamente na barra de captura
+            DrawingToolbar.SetResourceReference(Border.BackgroundProperty, "BgFloatingTranslucentBrush");
+            ActionsToolbar.SetResourceReference(Border.BackgroundProperty, "BgFloatingTranslucentBrush");
+            DimensionBadge.SetResourceReference(Border.BackgroundProperty, "BgFloatingTranslucentBrush");
+
+            DrawingToolbar.SetResourceReference(Border.BorderBrushProperty, "GlassHighlightBorderBrush");
+            ActionsToolbar.SetResourceReference(Border.BorderBrushProperty, "GlassHighlightBorderBrush");
+            DimensionBadge.SetResourceReference(Border.BorderBrushProperty, "GlassHighlightBorderBrush");
+
+            DrawingToolbar.CornerRadius = new CornerRadius(12);
+            ActionsToolbar.CornerRadius = new CornerRadius(12);
+            DimensionBadge.CornerRadius = new CornerRadius(8);
+
+            var popupGlassBg = new SolidColorBrush(Color.FromArgb(0xB8, 0x10, 0x10, 0x18));
+            popupGlassBg.Freeze();
+            ApplyPopupTheme(popupGlassBg, "GlassHighlightBorderBrush");
+        }
+        else
+        {
+            // Estilo Clássico original
+            DrawingToolbar.SetResourceReference(Border.BackgroundProperty, "BgFloatingGlassBrush");
+            ActionsToolbar.SetResourceReference(Border.BackgroundProperty, "BgFloatingGlassBrush");
+            DimensionBadge.SetResourceReference(Border.BackgroundProperty, "BgFloatingGlassBrush");
+
+            DrawingToolbar.SetResourceReference(Border.BorderBrushProperty, "AccentPrimaryBrush");
+            ActionsToolbar.SetResourceReference(Border.BorderBrushProperty, "AccentPrimaryBrush");
+            DimensionBadge.BorderBrush = new SolidColorBrush(Color.FromArgb(0x38, 0xFF, 0xFF, 0xFF));
+
+            DrawingToolbar.CornerRadius = new CornerRadius(10);
+            ActionsToolbar.CornerRadius = new CornerRadius(10);
+            DimensionBadge.CornerRadius = new CornerRadius(7);
+
+            var popupClassicBg = new SolidColorBrush(Color.FromRgb(0x1F, 0x1F, 0x24));
+            popupClassicBg.Freeze();
+            ApplyPopupTheme(popupClassicBg, "BorderBrush");
+        }
+    }
+
+    private void ApplyPopupTheme(Brush background, string borderResourceKey)
+    {
+        var popups = new[] { PopupPenMenu, PopupShapesMenu, PopupStepMarkerMenu, PopupBlurMenu, PopupColorMenu };
+        foreach (var popup in popups)
+        {
+            if (popup?.Child is Border border)
+            {
+                border.Background = background;
+                border.SetResourceReference(Border.BorderBrushProperty, borderResourceKey);
+            }
+        }
     }
 
     private void InitToolDefaults()

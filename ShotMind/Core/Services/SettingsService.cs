@@ -60,6 +60,11 @@ public class SettingsService
         {
             s.AccentTheme = "Gray";
         }
+        if (!string.Equals(s.CaptureOverlayTheme, "Classic", StringComparison.OrdinalIgnoreCase) &&
+            !string.Equals(s.CaptureOverlayTheme, "Translucent", StringComparison.OrdinalIgnoreCase))
+        {
+            s.CaptureOverlayTheme = "Translucent";
+        }
         string defaultPicturesDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "CrankoShot");
         if (string.IsNullOrWhiteSpace(s.DefaultSaveDirectory) || s.DefaultSaveDirectory.EndsWith(@"\ShotMind", StringComparison.OrdinalIgnoreCase))
         {

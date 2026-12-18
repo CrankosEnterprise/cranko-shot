@@ -66,6 +66,7 @@ public partial class FullEditorWindow : Window
     public FullEditorWindow()
     {
         InitializeComponent();
+        WindowBackdropService.ApplyDarkTitleBar(this);
 
         _flyoutCloseTimer = new System.Windows.Threading.DispatcherTimer
         {

@@ -36,19 +36,30 @@
         <GradientStop Color="#0D0D14" Offset="1.0" />
     </LinearGradientBrush>
 
+    <!-- Translucent Glass Surface Brushes (estilo Joule sobre Acrylic/Mica) -->
+    <SolidColorBrush x:Key="BgTranslucentWindowTintBrush" Color="#660A0A10" />
+    <SolidColorBrush x:Key="BgTranslucentTitleBarBrush" Color="#3308080E" />
+
     <LinearGradientBrush x:Key="BgSidebarGlassBrush" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#D913131C" Offset="0.0" />
-        <GradientStop Color="#E60E0E15" Offset="1.0" />
+        <GradientStop Color="#52101018" Offset="0.0" />
+        <GradientStop Color="#660B0B12" Offset="1.0" />
     </LinearGradientBrush>
 
     <LinearGradientBrush x:Key="BgGlassCardBrush" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#D21D1D29" Offset="0.0" />
-        <GradientStop Color="#B814141D" Offset="1.0" />
+        <GradientStop Color="#54181824" Offset="0.0" />
+        <GradientStop Color="#4212121C" Offset="1.0" />
     </LinearGradientBrush>
 
+    <!-- Classic Floating Toolbar Brush (Tema Clássico na captura) -->
     <LinearGradientBrush x:Key="BgFloatingGlassBrush" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Color="#EB1B1B26" Offset="0.0" />
         <GradientStop Color="#F212121A" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <!-- Translucent Floating Toolbar Brush (Tema Translúcido na captura, estilo Joule) -->
+    <LinearGradientBrush x:Key="BgFloatingTranslucentBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#7A12121C" Offset="0.0" />
+        <GradientStop Color="#660A0A12" Offset="1.0" />
     </LinearGradientBrush>
 
     <LinearGradientBrush x:Key="GlassHighlightBorderBrush" StartPoint="0,0" EndPoint="1,1">
@@ -57,7 +68,58 @@
         <GradientStop Color="#12FFFFFF" Offset="1.0" />
     </LinearGradientBrush>
 
-    <SolidColorBrush x:Key="GlassBorderBrush" Color="#28FFFFFF" />
+    <SolidColorBrush x:Key="GlassBorderBrush" Color="#24FFFFFF" />
+
+    <!-- Custom Title Bar Caption Buttons (Minimizar / Maximizar / Fechar) -->
+    <Style x:Key="TitleBarButtonStyle" TargetType="Button">
+        <Setter Property="Width" Value="44" />
+        <Setter Property="Height" Value="36" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="#CBD5E1" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="border" Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="#24FFFFFF" />
+                            <Setter Property="Foreground" Value="#FFFFFF" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="#36FFFFFF" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="TitleBarCloseButtonStyle" TargetType="Button" BasedOn="{StaticResource TitleBarButtonStyle}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="border" Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="#D9EF4444" />
+                            <Setter Property="Foreground" Value="#FFFFFF" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="#B91C1C" />
+                            <Setter Property="Foreground" Value="#FFFFFF" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
 
     <!-- Drop Shadows for Glass Panels -->
     <DropShadowEffect x:Key="GlassCardShadow" BlurRadius="22" ShadowDepth="4" Direction="270" Color="#000000" Opacity="0.38" />

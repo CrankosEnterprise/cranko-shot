@@ -2016,4 +2016,19 @@ public class ShotMindTests
         var settingsEnabled = new AppSettings { RunOnStartup = true };
         Assert.IsTrue(settingsEnabled.RunOnStartup, "Preferência marcada pelo usuário deve ser mantida como true.");
     }
+
+    [TestMethod]
+    public void CaptureOverlayTheme_DefaultAndValidation_SupportsClassicAndTranslucent()
+    {
+        var fresh = new AppSettings();
+        Assert.AreEqual("Translucent", fresh.CaptureOverlayTheme);
+
+        var classic = new AppSettings { CaptureOverlayTheme = "Classic" };
+        SettingsService.ValidateSettings(classic);
+        Assert.AreEqual("Classic", classic.CaptureOverlayTheme);
+
+        var invalid = new AppSettings { CaptureOverlayTheme = "UnknownTheme" };
+        SettingsService.ValidateSettings(invalid);
+        Assert.AreEqual("Translucent", invalid.CaptureOverlayTheme);
+    }
 }

@@ -20,6 +20,7 @@ public class AppSettings
     public bool ShowNotifications { get; set; } = true;
     public bool DarkTheme { get; set; } = true;
     public string AccentTheme { get; set; } = "Purple"; // Purple, Red, Pink, Green, Yellow, White, Orange, Blue
+    public string CaptureOverlayTheme { get; set; } = "Translucent"; // Classic, Translucent
 
     // Atalhos Globais e Contextuais
     public string HotkeyKey { get; set; } = "Snapshot"; // Snapshot = PrintScreen
