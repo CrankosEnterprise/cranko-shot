@@ -218,9 +218,8 @@ public partial class SettingsWindow : Window
         // Atalhos de Ações
         PopulateActionShortcutsList();
 
-        // Temas de Cores e Tema da Barra de Captura
+        // Temas de Cores
         UpdateThemeCardsSelection();
-        UpdateOverlayThemeCardsSelection();
 
         // Windows Snipping override
         ChkOverrideWindowsSnipping.IsChecked = s.OverrideWindowsSnippingTool || WindowsSnippingService.IsSnippingOverrideActive();
@@ -934,46 +933,6 @@ public partial class SettingsWindow : Window
         SetCard(BorderThemeGray, TxtThemeStatusGray, current.Equals("Gray", StringComparison.OrdinalIgnoreCase));
         SetCard(BorderThemeOrange, TxtThemeStatusOrange, current.Equals("Orange", StringComparison.OrdinalIgnoreCase));
         SetCard(BorderThemeBlue, TxtThemeStatusBlue, current.Equals("Blue", StringComparison.OrdinalIgnoreCase));
-    }
-
-    private void BtnSelectOverlayTheme_Click(object sender, RoutedEventArgs e)
-    {
-        if (sender is System.Windows.Controls.Button btn && btn.Tag is string overlayTheme)
-        {
-            string normalized = string.Equals(overlayTheme, "Classic", StringComparison.OrdinalIgnoreCase)
-                ? "Classic"
-                : "Translucent";
-            SettingsService.Instance.Current.CaptureOverlayTheme = normalized;
-            SettingsService.Instance.Save();
-            UpdateOverlayThemeCardsSelection();
-        }
-    }
-
-    private void UpdateOverlayThemeCardsSelection()
-    {
-        string current = SettingsService.Instance.Current.CaptureOverlayTheme;
-        bool isClassic = string.Equals(current, "Classic", StringComparison.OrdinalIgnoreCase);
-
-        void SetOverlayCard(Border? border, TextBlock? status, bool isActive)
-        {
-            if (border == null || status == null) return;
-            if (isActive)
-            {
-                border.SetResourceReference(Border.BorderBrushProperty, "AccentBorderBrush");
-                border.BorderThickness = new Thickness(2);
-                status.Text = "✓ Ativo";
-                status.SetResourceReference(TextBlock.ForegroundProperty, "AccentLightBrush");
-            }
-            else
-            {
-                border.SetResourceReference(Border.BorderBrushProperty, "BorderBrush");
-                border.BorderThickness = new Thickness(1);
-                status.Text = string.Empty;
-            }
-        }
-
-        SetOverlayCard(BorderOverlayThemeClassic, TxtOverlayThemeStatusClassic, isClassic);
-        SetOverlayCard(BorderOverlayThemeTranslucent, TxtOverlayThemeStatusTranslucent, !isClassic);
     }
 
     #endregion

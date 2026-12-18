@@ -4,6 +4,7 @@
         Title="CrankoShot — Configurações"
         Width="860" Height="660"
         MinWidth="760" MinHeight="560"
+        WindowStyle="None"
         WindowStartupLocation="CenterScreen"
         Background="Transparent"
         PreviewKeyDown="Window_PreviewKeyDown"
@@ -492,48 +493,6 @@
                                                 <StackPanel VerticalAlignment="Center">
                                                     <TextBlock Text="Azul" Foreground="White" FontSize="12.5" FontWeight="SemiBold"/>
                                                     <TextBlock x:Name="TxtThemeStatusBlue" Text="" Foreground="{StaticResource TextMutedBrush}" FontSize="10.5"/>
-                                                </StackPanel>
-                                            </DockPanel>
-                                        </Button>
-                                    </Border>
-                                </UniformGrid>
-                            </StackPanel>
-                        </Border>
-
-                        <!-- Tema da Barra de Captura (somente na hora do print) -->
-                        <Border Background="{StaticResource BgGlassCardBrush}" BorderBrush="{StaticResource GlassHighlightBorderBrush}" BorderThickness="1" CornerRadius="12" Padding="18" Margin="0,0,0,14">
-                            <StackPanel>
-                                <TextBlock Text="Tema da Barra de Captura (Print)" Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold" FontSize="14" Margin="0,0,0,4"/>
-                                <TextBlock Text="Escolha o visual das barras flutuantes exibidas exclusivamente durante a captura de tela." Foreground="{StaticResource TextSecondaryBrush}" FontSize="12.5" TextWrapping="Wrap" Margin="0,0,0,14"/>
-
-                                <UniformGrid Columns="2">
-                                    <!-- Tema Clássico -->
-                                    <Border x:Name="BorderOverlayThemeClassic" Background="#5214141E" BorderBrush="{StaticResource GlassBorderBrush}" BorderThickness="1.5" CornerRadius="10" Margin="0,0,8,0" Padding="12,10">
-                                        <Button Style="{StaticResource ToolbarIconButton}" Width="Auto" Height="Auto" HorizontalContentAlignment="Stretch" Click="BtnSelectOverlayTheme_Click" Tag="Classic">
-                                            <DockPanel LastChildFill="True">
-                                                <Border Width="28" Height="28" CornerRadius="7" Background="#F014141D" BorderBrush="{DynamicResource AccentPrimaryBrush}" BorderThickness="1.2" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                                                <StackPanel VerticalAlignment="Center">
-                                                    <DockPanel LastChildFill="False">
-                                                        <TextBlock DockPanel.Dock="Left" Text="Clássico" Foreground="White" FontSize="13" FontWeight="SemiBold"/>
-                                                        <TextBlock x:Name="TxtOverlayThemeStatusClassic" DockPanel.Dock="Right" Text="" Foreground="{StaticResource TextMutedBrush}" FontSize="10.5" VerticalAlignment="Center"/>
-                                                    </DockPanel>
-                                                    <TextBlock Text="Barra escura original com alto contraste." Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,2,0,0"/>
-                                                </StackPanel>
-                                            </DockPanel>
-                                        </Button>
-                                    </Border>
-
-                                    <!-- Tema Translúcido -->
-                                    <Border x:Name="BorderOverlayThemeTranslucent" Background="#5214141E" BorderBrush="{StaticResource GlassBorderBrush}" BorderThickness="1.5" CornerRadius="10" Margin="8,0,0,0" Padding="12,10">
-                                        <Button Style="{StaticResource ToolbarIconButton}" Width="Auto" Height="Auto" HorizontalContentAlignment="Stretch" Click="BtnSelectOverlayTheme_Click" Tag="Translucent">
-                                            <DockPanel LastChildFill="True">
-                                                <Border Width="28" Height="28" CornerRadius="7" Background="#6612121C" BorderBrush="#48FFFFFF" BorderThickness="1.2" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                                                <StackPanel VerticalAlignment="Center">
-                                                    <DockPanel LastChildFill="False">
-                                                        <TextBlock DockPanel.Dock="Left" Text="Translúcido" Foreground="White" FontSize="13" FontWeight="SemiBold"/>
-                                                        <TextBlock x:Name="TxtOverlayThemeStatusTranslucent" DockPanel.Dock="Right" Text="" Foreground="{StaticResource TextMutedBrush}" FontSize="10.5" VerticalAlignment="Center"/>
-                                                    </DockPanel>
-                                                    <TextBlock Text="Vidro fosco translúcido (estilo Joule)." Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,2,0,0"/>
                                                 </StackPanel>
                                             </DockPanel>
                                         </Button>
